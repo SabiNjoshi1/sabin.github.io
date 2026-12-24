@@ -125,8 +125,8 @@
     </div>
 
     <div class="filter-bar" id="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="filterPosts('all',this)">All Posts <span class="filter-count">29</span></button>
-      <button class="filter-btn" data-filter="cloud" onclick="filterPosts('cloud',this)">Cloud <span class="filter-count">15</span></button>
+      <button class="filter-btn active" data-filter="all" onclick="filterPosts('all',this)">All Posts <span class="filter-count">30</span></button>
+      <button class="filter-btn" data-filter="cloud" onclick="filterPosts('cloud',this)">Cloud <span class="filter-count">16</span></button>
       <button class="filter-btn" data-filter="kubernetes" onclick="filterPosts('kubernetes',this)">Kubernetes <span class="filter-count">1</span></button>
       <button class="filter-btn" data-filter="security" onclick="filterPosts('security',this)">Security <span class="filter-count">3</span></button>
       <button class="filter-btn" data-filter="devops" onclick="filterPosts('devops',this)">DevOps <span class="filter-count">9</span></button>
@@ -136,6 +136,25 @@
     <div class="blog-layout">
       <div>
         <div class="posts-list" id="posts-list">
+
+          <!-- Post 0005 · Aug 3, 2026 -->
+          <a class="post-card" data-category="devops" href="posts/how-to-become-aws-community-builder.html">
+            <div class="post-meta">
+              <span class="post-category">cloud</span>
+              <span class="dot-sep">·</span><span class="post-date">Aug 3, 2026</span>
+              <span class="dot-sep">·</span><span class="post-read-time">7 min read</span>
+            </div>
+            <div class="author-chip">
+              <div class="author-avatar">SJ</div>
+              <div><div class="author-name">Sabin Joshi</div><div class="author-role">DevOps Engineer</div></div>
+            </div>
+            <h2 class="post-title">How to Become an AWS Community Builder</h2>
+            <p class="post-excerpt">What the program is, what members get, who can apply, and a step-by-step plan for the next intake. Applications open once a year, and the work that gets you in happens long before the form opens.</p>
+            <div class="post-footer">
+              <div class="post-tags"><span class="tag">#aws</span><span class="tag">#community-builders</span><span class="tag">#career</span><span class="tag">#builder-center</span></div>
+              <span class="read-more">read more →</span>
+            </div>
+          </a>
 
           <!-- Post 0005 · Aug 1, 2026 -->
           <a class="post-card" data-category="devops" href="posts/aws-july-2026-roundup.html">
@@ -684,10 +703,10 @@
         <div class="widget">
           <div class="widget-title">### Categories</div>
           <div class="category-list">
-            <div class="category-item active" onclick="filterPosts('all')"><span class="cat-name">All Posts</span><span class="cat-count">29
+            <div class="category-item active" onclick="filterPosts('all')"><span class="cat-name">All Posts</span><span class="cat-count">30
 
             </span></div>
-            <div class="category-item" onclick="filterPosts('cloud')"><span class="cat-name">Cloud</span><span class="cat-count">15</span></div>
+            <div class="category-item" onclick="filterPosts('cloud')"><span class="cat-name">Cloud</span><span class="cat-count">16</span></div>
             <div class="category-item" onclick="filterPosts('kubernetes')"><span class="cat-name">Kubernetes</span><span class="cat-count">1</span></div>
             <div class="category-item" onclick="filterPosts('security')"><span class="cat-name">Security</span><span class="cat-count">3</span></div>
             <div class="category-item" onclick="filterPosts('devops')"><span class="cat-name">DevOps</span><span class="cat-count">9</span></div>
