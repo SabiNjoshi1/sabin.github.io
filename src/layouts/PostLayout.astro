@@ -1,0 +1,38 @@
+---
+import '../styles/post.css';
+import PostSidebar from '../components/PostSidebar.astro';
+import PostHeader from '../components/PostHeader.astro';
+import RelatedSidebar from '../components/RelatedSidebar.astro';
+
+const { post, related } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>{post.data.title} — Sabin Joshi</title>
+  <meta name="description" content={post.data.description}/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="rpr" id="rp"></div>
+<div class="page">
+  <PostSidebar />
+  <article>
+    <a href="/" class="bl">← back to blog</a>
+    <PostHeader post={post} />
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+  <RelatedSidebar related={related} />
+</div>
+<script is:inline>
+window.addEventListener('scroll',()=>{const a=document.querySelector('article'),r=a.getBoundingClientRect(),t=a.offsetHeight-window.innerHeight,s=Math.max(0,-r.top);document.getElementById('rp').style.width=Math.min(100,(s/t)*100)+'%'});
+const hs=document.querySelectorAll('.prose h2,.prose h3'),toc=document.getElementById('toc');
+hs.forEach((h,i)=>{h.id=h.id||'s'+i;const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName==='H3')a.style.paddingLeft='1.25rem';li.appendChild(a);toc.appendChild(li)});
+const obs=new IntersectionObserver(e=>{e.forEach(e=>{const a=toc.querySelector('a[href="#'+e.target.id+'"]');if(a)a.classList.toggle('active',e.isIntersecting)})},{rootMargin:'-20% 0px -70% 0px'});hs.forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>

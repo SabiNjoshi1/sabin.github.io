@@ -1,0 +1,34 @@
+---
+// Post header: meta bar, title, subtitle, author row, tag bar
+const { post } = Astro.props;
+
+const dateStr = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+}).format(post.data.date);
+
+const readTime =
+  post.data.readTime ||
+  `${Math.max(1, Math.round((post.body || '').split(/\s+/).length / 220))} min read`;
+---
+<div class="ph">
+  <div class="mb">
+    <span class="b bc">{post.data.category}</span>
+    {post.data.featured && <span class="b bf">Featured</span>}
+    <span class="ds">·</span><span class="bd">{dateStr}</span>
+    <span class="ds">·</span><span class="bt">{readTime}</span>
+  </div>
+  <h1 class="pt">{post.data.title}</h1>
+  <p class="ps">{post.data.description}</p>
+  <div class="ar">
+    <div class="av">SJ</div>
+    <div>
+      <div class="an">Sabin Joshi</div>
+      <div class="ao">DevOps Engineer</div>
+    </div>
+  </div>
+  <div class="tb">
+    {post.data.tags.map((t) => <span class="tg">#{t}</span>)}
+  </div>
+</div>

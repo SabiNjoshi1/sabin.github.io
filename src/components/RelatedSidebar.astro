@@ -1,0 +1,17 @@
+---
+// Post page right sidebar: TOC (filled by JS) + related posts (auto-generated)
+const { related } = Astro.props;
+---
+<aside class="sr">
+  <div class="tt">On this page</div>
+  <ul class="tl" id="toc"></ul>
+  <div class="rt">Related Posts</div>
+  {
+    related.map((r) => (
+      <a href={`/posts/${r.id}/`} class="rp">
+        <div class="rc">{r.data.category}</div>
+        <div class="rx">{r.data.title}</div>
+      </a>
+    ))
+  }
+</aside>

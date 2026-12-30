@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// Auto-generated categories + counts (never stale again)
+const catCounts = {};
+for (const p of posts) catCounts[p.data.category] = (catCounts[p.data.category] || 0) + 1;
+const categories = Object.entries(catCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+// Auto-generated popular tags (top 10 by frequency)
+const tagCounts = {};
+for (const p of posts) for (const t of p.data.tags) tagCounts[t] = (tagCounts[t] || 0) + 1;
+const popularTags = Object.entries(tagCounts)
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 10)
+  .map(([t]) => t);
+
+const POSTS_PER_PAGE = 10;
+const fmtDate = (d) =>
+  new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(d);
+const LABELS = { devops: 'DevOps', aws: 'AWS' };
+const label = (c) => LABELS[c] || c.charAt(0).toUpperCase() + c.slice(1);
+---
+
+<BaseLayout>
+  <div class="blog-header">
+    <div class="eyebrow">ENGINEER · BUILDER · EXPLORER</div>
+    <h1>Hey, I'm Sabin Joshi</h1>
+    <p>DevOps Engineer with 3 years of getting my hands dirty with AWS, infrastructure, and automation — currently Managing Director at Quantum Bits. This is where I write down everything I learn — so future me (and maybe you) don't have to figure it out the hard way.</p>
+  </div>
+
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-filter="all" onclick="filterPosts('all',this)">All Posts <span class="filter-count">{posts.length}</span></button>
+    {
+      categories.map(([cat, count]) => (
+        <button class="filter-btn" data-filter={cat} onclick={`filterPosts('${cat}',this)`}>
+          {label(cat)} <span class="filter-count">{count}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="blog-layout">
+    <div>
+      <div class="posts-list" id="posts-list">
+        {
+          posts.map((post) => (
+            <a class="post-card" data-category={post.data.category} href={`/posts/${post.id}/`}>
+              <div class="post-meta">
+                <span class="post-category">{post.data.category}</span>
+                {post.data.featured && <span class="post-featured">Featured</span>}
+                <span class="dot-sep">·</span><span class="post-date">{fmtDate(post.data.date)}</span>
+                <span class="dot-sep">·</span><span class="post-read-time">{post.data.readTime || '—'}</span>
+              </div>
+              <div class="author-chip">
+                <div class="author-avatar">SJ</div>
+                <div><div class="author-name">Sabin Joshi</div><div class="author-role">DevOps Engineer</div></div>
+              </div>
+              <h2 class="post-title">{post.data.title}</h2>
+              <p class="post-excerpt">{post.data.description}</p>
+              <div class="post-footer">
+                <div class="post-tags">
+                  {post.data.tags.slice(0, 3).map((t) => <span class="tag">#{t}</span>)}
+                </div>
+                <span class="read-more">read more →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Pagination — shown only for "All Posts" -->
+      <div class="pagination" id="pagination">
+        <button class="page-btn" id="prev-btn" onclick="changePage(-1)" disabled>← Prev</button>
+        <span class="page-info" id="page-info">Page 1 of {Math.ceil(posts.length / POSTS_PER_PAGE)}</span>
+        <button class="page-btn" id="next-btn" onclick="changePage(1)">Next →</button>
+      </div>
+
+    </div>
+
+    <aside class="blog-sidebar">
+      <div class="widget">
+        <div class="widget-title">### Categories</div>
+        <div class="category-list">
+          <div class="category-item active" onclick="filterPosts('all')"><span class="cat-name">All Posts</span><span class="cat-count">{posts.length}</span></div>
+          {
+            categories.map(([cat, count]) => (
+              <div class="category-item" onclick={`filterPosts('${cat}')`}><span class="cat-name">{label(cat)}</span><span class="cat-count">{count}</span></div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="widget">
+        <div class="widget-title">### Popular Tags</div>
+        <div class="tags-cloud">
+          {popularTags.map((t) => <span class="tag-cloud-item">#{t}</span>)}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+  const POSTS_PER_PAGE = 10;
+  let currentPage = 1;
+  let currentFilter = 'all';
+
+  const allCards = Array.from(document.querySelectorAll('.post-card'));
+
+  function filterPosts(cat, btn) {
+    currentFilter = cat;
+    currentPage = 1;
+
+    // Sync filter bar buttons
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    else {
+      const match = document.querySelector(`.filter-btn[data-filter="${cat}"]`);
+      if (match) match.classList.add('active');
+    }
+
+    // Sync sidebar category items
+    document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.category-item').forEach(i => {
+      if (i.getAttribute('onclick') && i.getAttribute('onclick').includes(`'${cat}'`)) {
+        i.classList.add('active');
+      }
+    });
+
+    renderPosts();
+  }
+
+  function renderPosts() {
+    const pagination = document.getElementById('pagination');
+
+    if (currentFilter === 'all') {
+      // Show paginated view
+      pagination.style.display = 'flex';
+      const start = (currentPage - 1) * POSTS_PER_PAGE;
+      const end = start + POSTS_PER_PAGE;
+
+      allCards.forEach((card, i) => {
+        card.style.display = (i >= start && i < end) ? 'block' : 'none';
+      });
+
+      const totalPages = Math.ceil(allCards.length / POSTS_PER_PAGE);
+      document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prev-btn').disabled = currentPage === 1;
+      document.getElementById('next-btn').disabled = currentPage === totalPages;
+
+    } else {
+      // Filter view — show all matching, hide pagination
+      pagination.style.display = 'none';
+      allCards.forEach(card => {
+        card.style.display = card.dataset.category === currentFilter ? 'block' : 'none';
+      });
+    }
+  }
+
+  function changePage(dir) {
+    const totalPages = Math.ceil(allCards.length / POSTS_PER_PAGE);
+    currentPage = Math.max(1, Math.min(totalPages, currentPage + dir));
+    renderPosts();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initial render
+  renderPosts();
+  </script>
+</BaseLayout>

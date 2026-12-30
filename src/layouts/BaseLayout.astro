@@ -1,0 +1,42 @@
+---
+import '../styles/index.css';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Blog — Sabin</title>
+  <meta name="description" content="DevOps Engineer with 3 years of getting my hands dirty with AWS, infrastructure, and automation — battle-tested patterns, technical discoveries, and hard-won lessons."/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="site-wrapper">
+  <aside class="sidebar">
+    <div class="logo"><span>⚡</span> Sabin.dev</div>
+    <nav>
+      <a href="#" class="active">Blog</a>
+    </nav>
+    <div class="status-badge"><span class="status-dot"></span>status: building</div>
+    <div class="sidebar-footer">
+      <a href="https://github.com/SabiNjoshi1">GitHub</a>
+      <a href="https://www.linkedin.com/in/sabin-joshi/">LinkedIn</a>
+    </div>
+  </aside>
+
+  <header>
+    <a href="https://github.com/SabiNjoshi1">GitHub</a>
+    <a href="https://www.linkedin.com/in/sabin-joshi/">LinkedIn</a>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer>
+    <p>Forged with <span>♥</span> &amp; code</p>
+    <p>© 2026 Sabin Joshi — All systems reserved</p>
+  </footer>
+</div>
+</body>
+</html>
