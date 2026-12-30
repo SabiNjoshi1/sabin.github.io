@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>"The New AWS Amplify, Explained by Building One: A Full-Stack Project with Hosting, PostgreSQL, and Sign-In" — Sabin Joshi</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#0a0a0a; --bg2:#111111; --bg3:#161616; --bg4:#1c1c1c;
+  --border:#222; --border2:#2a2a2a;
+  --accent:#00ff88; --accent2:#00ccff; --accent3:#ff6b35;
+  --muted:#555; --text:#d4d4d4; --text-dim:#888; --white:#f0f0f0;
+  --mono:'JetBrains Mono',monospace; --sans:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.8}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px);pointer-events:none;z-index:9999}
+
+/* Layout */
+.page{display:grid;grid-template-columns:240px 1fr 220px;max-width:1400px;margin:0 auto;min-height:100vh}
+.sidebar-left{border-right:1px solid var(--border);padding:2rem 1.5rem;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-right{border-left:1px solid var(--border);padding:2rem 1.5rem;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{font-family:var(--mono);font-size:.95rem;color:var(--accent);font-weight:700;margin-bottom:2rem;display:flex;align-items:center;gap:.4rem}
+.logo span{color:var(--text-dim)}
+nav{display:flex;flex-direction:column;gap:.2rem;margin-bottom:auto}
+nav a{font-family:var(--mono);font-size:.78rem;color:var(--text-dim);padding:.4rem .6rem;border-radius:4px;display:flex;align-items:center;transition:all .15s}
+nav a::before{content:'> ';color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--accent);background:rgba(0,255,136,.05)}
+nav a:hover::before{color:var(--accent)}
+.sidebar-footer{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.4rem}
+.sidebar-footer a{font-family:var(--mono);font-size:.7rem;color:var(--text-dim);transition:color .15s}
+.sidebar-footer a:hover{color:var(--accent)}
+.status-badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin-top:1.2rem}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Article */
+article{padding:3rem 3.5rem;min-width:0;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.back-link{font-family:var(--mono);font-size:.72rem;color:var(--text-dim);display:inline-flex;align-items:center;gap:.4rem;margin-bottom:2rem;transition:color .15s;padding:.3rem .6rem;border:1px solid var(--border);border-radius:4px}
+.back-link:hover{color:var(--accent);border-color:rgba(0,255,136,.3)}
+.post-header{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.post-meta-bar{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;padding:.2rem .5rem;border-radius:2px}
+.badge-cat{color:var(--accent2);background:rgba(0,204,255,.08);border:1px solid rgba(0,204,255,.2)}
+.badge-feat{color:var(--accent);background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2)}
+.badge-date,.badge-time{font-family:var(--mono);font-size:.68rem;color:var(--text-dim)}
+.dot-sep{color:var(--muted);font-size:.6rem}
+h1.post-title{font-size:2rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:1rem;letter-spacing:-.03em}
+.post-subtitle{font-size:.95rem;color:var(--text-dim);max-width:640px;line-height:1.65}
+.author-row{display:flex;align-items:center;gap:.75rem;margin-top:1.5rem}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--bg);flex-shrink:0}
+.author-name{font-size:.82rem;font-weight:600;color:var(--white)}
+.author-role{font-family:var(--mono);font-size:.65rem;color:var(--muted)}
+.post-tags-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
+.ptag{font-family:var(--mono);font-size:.65rem;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:.2rem .5rem;border-radius:2px}
+
+/* Prose */
+.prose{max-width:760px}
+.prose h2{font-size:1.3rem;font-weight:700;color:var(--white);margin:2.5rem 0 1rem;padding-left:.75rem;border-left:3px solid var(--accent);letter-spacing:-.02em}
+.prose h3{font-size:1.05rem;font-weight:600;color:var(--white);margin:2rem 0 .75rem;font-family:var(--mono)}
+.prose p{margin-bottom:1.1rem;color:var(--text);font-size:.93rem}
+.prose ul,.prose ol{margin:0 0 1.1rem 1.5rem;color:var(--text);font-size:.93rem}
+.prose li{margin-bottom:.4rem}
+.prose strong{color:var(--white);font-weight:600}
+.prose a{color:var(--accent);border-bottom:1px solid rgba(0,255,136,.3);transition:border-color .15s}
+.prose a:hover{border-color:var(--accent)}
+.prose code{font-family:var(--mono);font-size:.82rem;background:var(--bg3);border:1px solid var(--border);padding:.15rem .35rem;border-radius:3px;color:var(--accent2)}
+.prose pre{background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;overflow-x:auto}
+.prose pre code{background:none;border:none;padding:0;font-size:.8rem;color:var(--text);line-height:1.7}
+.kw{color:#c678dd}.fn{color:#61afef}.str{color:#98c379}.num{color:#d19a66}.cmt{color:var(--muted);font-style:italic}.var{color:#e06c75}.prop{color:#e5c07b}
+
+/* Tables (cost breakdowns etc.) */
+.prose table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.85rem}
+.prose th{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--border2)}
+.prose td{padding:.5rem .75rem;border-bottom:1px solid var(--border);color:var(--text)}
+.prose tr:hover td{background:rgba(0,255,136,.03)}
+
+/* Callouts */
+.callout{border-radius:6px;padding:1rem 1.25rem;margin:1.5rem 0;display:flex;gap:.75rem;align-items:flex-start;font-size:.88rem}
+.callout-info{background:rgba(0,204,255,.06);border:1px solid rgba(0,204,255,.2);color:var(--text-dim)}
+.callout-warn{background:rgba(255,107,53,.06);border:1px solid rgba(255,107,53,.2);color:var(--text-dim)}
+.callout-tip{background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);color:var(--text-dim)}
+.callout-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+
+/* TOC */
+.toc-title{font-family:var(--mono);font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.75rem}
+.toc-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.toc-list li a{font-family:var(--mono);font-size:.72rem;color:var(--text-dim);display:block;padding:.25rem .5rem;border-radius:3px;border-left:2px solid var(--border);transition:all .15s;line-height:1.4}
+.toc-list li a:hover{color:var(--accent);border-color:var(--accent);background:rgba(0,255,136,.04)}
+.toc-list li a.active{color:var(--accent);border-color:var(--accent)}
+.related-title{font-family:var(--mono);font-size:.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.12em;margin:2rem 0 .75rem}
+.related-post{display:block;padding:.6rem .5rem;border-radius:4px;margin-bottom:.25rem;transition:background .15s}
+.related-post:hover{background:rgba(0,255,136,.04)}
+.related-post-cat{font-family:var(--mono);font-size:.6rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem}
+.related-post-title{font-size:.78rem;color:var(--text);line-height:1.35}
+
+/* Progress bar */
+.read-progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:1000;transition:width .1s}
+
+@media(max-width:1200px){.page{grid-template-columns:220px 1fr}.sidebar-right{display:none}}
+@media(max-width:768px){.page{grid-template-columns:1fr}.sidebar-left{display:none}article{padding:2rem 1.25rem}}
+  </style>
+</head>
+<body>
+<div class="read-progress" id="rp"></div>
+<div class="page">
+
+  <aside class="sidebar-left">
+    <div class="logo"><span>⚡</span> sabinjoshi.dev</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Projects</a>
+      <a href="#">Experience</a>
+      <a href="../index.html">Blog</a>
+    </nav>
+    <div class="status-badge"><span class="status-dot"></span>status: building</div>
+    <div class="sidebar-footer">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter / X</a>
+    </div>
+  </aside>
+
+  <article>
+    <a href="../index.html" class="back-link">← back to blog</a>
+    <div class="post-header">
+      <div class="post-meta-bar">
+        <span class="badge badge-cat">aws</span>
+        <span class="dot-sep">·</span>
+        <span class="badge-date">Dec 16, 2026</span>
+        <span class="dot-sep">·</span>
+        <span class="badge-time">9 min read</span>
+      </div>
+      <h1 class="post-title">"The New AWS Amplify, Explained by Building One: A Full-Stack Project with Hosting, PostgreSQL, and Sign-In"</h1>
+      <p class="post-subtitle">"Amplify relaunched at re:Invent 2026: hosting + managed PostgreSQL + auth + Data API in one service, deployed with one command. We build a full-stack job tracker, test schema changes in PR previews, and roll back a broken release."</p>
+      <div class="author-row">
+        <div class="avatar">SJ</div>
+        <div><div class="author-name">Sabin Joshi</div><div class="author-role">DevOps Engineer</div></div>
+      </div>
+      <div class="post-tags-bar"><span class="ptag">#aws</span><span class="ptag">#amplify</span><span class="ptag">#nextjs</span><span class="ptag">#serverless</span><span class="ptag">#devops</span></div>
+    </div>
+    <div class="prose">
+<p>At re:Invent 2026 (November 30), AWS <strong>reintroduced Amplify</strong> — and it's a different product than the one most devs remember. The new Amplify (Gen 3) puts <strong>hosting, a managed PostgreSQL database, sign-in, and an autogenerated Data API</strong> into one service. You go from code to a live URL in under a minute, with your framework of choice — including full server-side rendering for Next.js, SvelteKit, and Astro.</p>
+<p>Why it matters right now: coding agents (Kiro, Claude Code, Codex, Cursor) can write an app in minutes, but <em>shipping</em> it still meant stitching together hosting + database + auth from separate providers. Amplify collapses that into one deploy command — and one monthly plan.</p>
+<p>And there's timely incentive to try it: new AWS customers can currently earn <strong>$20 in Free Tier credits</strong> just for deploying a full-stack Amplify app (plus more activities — details at the end). The "Amplify Your Ideas" hackathon runs until <strong>January 15, 2027</strong>.</p>
+<p>In this post we build <strong>JobTracker</strong> — a full-stack app where users sign up, log job applications, and see only their own data — then deploy it preview → production, wire GitHub auto-deploys, test a database change in a pull request, and roll back a broken release.</p>
+<div class="callout callout-info"><span class="callout-icon">ℹ️</span><span><strong>Honesty box:</strong> Amplify Gen 3's stack is <strong>Next.js/React + SQL migrations</strong> — not Python. The backend is PostgreSQL behind a Data API; the "code" you write for data is SQL. If you want a Python-heavy backend project, see my companion posts on ECS Fargate (Terraform) and event-driven Glue pipelines (CDK). Amplify wins when you want the <em>whole app</em> live fast, not when you need custom infrastructure.</span></div>
+<h2 id="what-well-build">What we'll build</h2>
+<ul><li><strong>Sign-up / sign-in</strong> — email + password, on by default, zero config</li><li><strong>A database</strong> — an <code>applications</code> table with <strong>row-level security</strong> so each user sees only their own rows</li><li><strong>Preview &amp; production environments</strong> — separate databases, separate URLs, per-branch previews</li><li><strong>GitHub-based CI/CD</strong> — push to <code>main</code> → production; open a PR → its own preview with its own database</li><li><strong>Rollback</strong> — one step, nothing rebuilds</li></ul>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul><li><strong>AWS CLI v2.43.0 or later</strong> — Amplify's commands live under <code>aws amplifygen3</code>. Check and update:</li></ul>
+<p>  ``<code>bash   aws --version      # need 2.43.0+   aws update         # self-update if you're on 2.36+   aws amplifygen3 help   # should print help, not "invalid choice"   </code>``</p>
+<ul><li><strong>Node.js 22.12+</strong> (we'll use 24) and <strong>Docker</strong> running (for the local backend)</li><li>An AWS account — the free <strong>Basic plan</strong> is enough, no credit card. Sign in:</li></ul>
+<p>  ``<code>bash   aws login          # or: aws sso login   aws sts get-caller-identity   </code>``</p>
+<ul><li>Optional but recommended — give your coding agent the Amplify skill:</li></ul>
+<p>  ``<code>bash   aws agent-toolkit add-skill --skill-name aws-amplify   </code>``</p>
+<h2 id="step-1-scaffold-the-app">Step 1 — Scaffold the app</h2>
+<pre><code><span class="fn">npx</span> create-next-app@latest jobtracker --ts --app --eslint --no-tailwind --no-src-dir --import-alias <span class="str">"@/*"</span> --use-<span class="fn">npm</span> --yes
+<span class="kw">cd</span> jobtracker
+<span class="fn">aws</span> amplifygen3 local init --type fullstack</code></pre>
+<p><code>local init</code> only writes files <strong>on your machine</strong> — nothing exists in AWS yet. It creates:</p>
+<ul><li><code>amplify.jsonc</code> — build settings + the <code>backend</code> section that turns on database/auth/Data API</li><li><code>migrations/</code> — your SQL schema files</li><li>the Amplify backend client packages</li></ul>
+<p>Amplify detects your framework (Next.js here) and writes the build settings for you. It recognizes 15+ frameworks — React, Astro, Nuxt, SvelteKit — without you declaring anything.</p>
+<h2 id="step-2-define-your-schema-with-row-level-security">Step 2 — Define your schema (with row-level security)</h2>
+<pre><code><span class="fn">aws</span> amplifygen3 local migration create --description <span class="str">"create applications"</span></code></pre>
+<p>Open the new file in <code>migrations/</code> and replace its contents:</p>
+<pre><code><span class="kw">create</span> <span class="kw">table</span> public.applications (
+  id         <span class="kw">bigint</span> <span class="kw">generated</span> <span class="kw">always</span> <span class="kw">as</span> <span class="kw">identity</span> <span class="kw">primary</span> <span class="kw">key</span>,
+  owner_id   text <span class="kw">not</span> <span class="kw">null</span> <span class="kw">default</span> auth.uid(),
+  company    text <span class="kw">not</span> <span class="kw">null</span>,
+  role       text <span class="kw">not</span> <span class="kw">null</span>,
+  status     text <span class="kw">not</span> <span class="kw">null</span> <span class="kw">default</span> <span class="str">'applied'</span>,
+  notes      text,
+  applied_at timestamptz <span class="kw">not</span> <span class="kw">null</span> <span class="kw">default</span> now()
+);
+
+<span class="kw">create</span> <span class="kw">index</span> applications_owner_id_idx <span class="kw">on</span> public.applications (owner_id);
+
+<span class="kw">alter</span> <span class="kw">table</span> public.applications <span class="kw">enable</span> <span class="kw">row</span> <span class="kw">level</span> <span class="kw">security</span>;
+
+<span class="kw">create</span> <span class="kw">policy</span> "own_select" <span class="kw">on</span> public.applications
+  <span class="kw">for</span> <span class="kw">select</span> <span class="kw">to</span> <span class="kw">authenticated</span>
+  <span class="kw">using</span> ((<span class="kw">select</span> auth.uid()) = owner_id);
+
+<span class="kw">create</span> <span class="kw">policy</span> "own_insert" <span class="kw">on</span> public.applications
+  <span class="kw">for</span> <span class="kw">insert</span> <span class="kw">to</span> <span class="kw">authenticated</span>
+  <span class="kw">with</span> <span class="kw">check</span> ((<span class="kw">select</span> auth.uid()) = owner_id);
+
+<span class="kw">create</span> <span class="kw">policy</span> "own_update" <span class="kw">on</span> public.applications
+  <span class="kw">for</span> <span class="kw">update</span> <span class="kw">to</span> <span class="kw">authenticated</span>
+  <span class="kw">using</span> ((<span class="kw">select</span> auth.uid()) = owner_id)
+  <span class="kw">with</span> <span class="kw">check</span> ((<span class="kw">select</span> auth.uid()) = owner_id);
+
+<span class="kw">create</span> <span class="kw">policy</span> "own_delete" <span class="kw">on</span> public.applications
+  <span class="kw">for</span> <span class="kw">delete</span> <span class="kw">to</span> <span class="kw">authenticated</span>
+  <span class="kw">using</span> ((<span class="kw">select</span> auth.uid()) = owner_id);
+
+<span class="kw">grant</span> <span class="kw">select</span>, <span class="kw">insert</span>, <span class="kw">update</span>, <span class="kw">delete</span> <span class="kw">on</span> public.applications <span class="kw">to</span> <span class="kw">authenticated</span>;</code></pre>
+<p>This is the part that usually eats a whole hackathon day: the <code>owner_id</code> column, the RLS policies tying every read/write to <code>auth.uid()</code>, and the grants. Amplify ships all of it as <strong>plain SQL you review in your repo</strong> — and applies it automatically on every deploy, to the right environment's database.</p>
+<p>If you installed the agent skill, you could have prompted instead: <em>"Add a table for job applications with row-level security so users only see their own rows"</em> — and reviewed the migration it wrote. Same file, same control.</p>
+<h2 id="step-3-run-it-locally">Step 3 — Run it locally</h2>
+<pre><code><span class="fn">aws</span> amplifygen3 local run</code></pre>
+<p>This starts the local backend (Docker), applies your migration, and starts the dev server → <code>http://localhost:3000</code>. Sign up with an email + password, add an application. Everything stays on your computer.</p>
+<p>Two environment variables are set for you — <code>AMPLIFY_BACKEND_URL</code> and <code>AMPLIFY_BACKEND_PUBLISHABLE_KEY</code>. Both are safe in browser code; the official guide <a href="https://builder.aws.com/content/3NAOwCCvWFVv6OBDblSEhXcaFDk/how-to-build-and-deploy-a-full-stack-app-with-aws-amplify">"How to build and deploy a full-stack app with AWS Amplify"</a> walks through wiring the client. Keep <em>private</em> keys (anything that bypasses RLS) out of the browser, always.</p>
+<p>Done experimenting? <code>aws amplifygen3 local stop</code> stops the backend <strong>and keeps your local data</strong> for the next session.</p>
+<h2 id="step-4-deploy-to-preview">Step 4 — Deploy to preview</h2>
+<pre><code><span class="fn">aws</span> amplifygen3 deploy</code></pre>
+<p>The first deploy <strong>creates your app and backend in your AWS account</strong>: Amplify builds the site in the cloud (from the <code>deploy</code> section of <code>amplify.jsonc</code> — <code>npm ci</code>, then the Next.js adapter), provisions the database, and applies your migration to the <strong>preview</strong> environment's backend branch. When it finishes:</p>
+<pre><code>✓ Deployment succeeded!
+  Visit: https://preview-xxxx--jobtracker.amplify.app</code></pre>
+<p>Sign up <em>again</em> on the preview URL — preview has its own users and its own database, so your local experiments stay local. That separation is the whole point: feature work never touches production data.</p>
+<h2 id="step-5-deploy-to-production">Step 5 — Deploy to production</h2>
+<pre><code><span class="fn">aws</span> amplifygen3 deploy --env production</code></pre>
+<p>Same command, different environment. Your stable URL appears: <code>https://jobtracker.amplify.app</code>. Notice what <em>didn't</em> happen: no database migration step, no "run the SQL manually," no connection strings to copy. Amplify applied the migration to the production database <strong>before</strong> the new version went live.</p>
+<h2 id="step-6-github-based-cicd">Step 6 — GitHub-based CI/CD</h2>
+<p>Commit everything (<code>amplify.jsonc</code> and <code>migrations/</code> included — <code>local init</code> already gitignored the rest), push to your repo, then connect it:</p>
+<pre><code><span class="fn">aws</span> amplifygen3 app edit --git . --git-branch main</code></pre>
+<p>If prompted, install the <strong>AWS Amplify Gen 3 GitHub App</strong> on your repository and run the command again. From now on:</p>
+<ul><li><strong>push to <code>main</code></strong> → deploys to <strong>production</strong></li><li><strong>push to any other branch / open a PR</strong> → deploys to <strong>preview</strong>, with its own database</li><li>every PR gets a <strong>check</strong> with the deploy result — reviewers see the live app before merging</li></ul>
+<p>Connecting the repo doesn't deploy anything by itself; it just makes git your pipeline.</p>
+<h2 id="step-7-test-a-schema-change-safely-the-killer-feature">Step 7 — Test a schema change safely (the killer feature)</h2>
+<p>Say you want an <code>interview_date</code> column. The old way: alter production, pray. The Amplify way:</p>
+<pre><code>git checkout -b add-interview-date
+<span class="fn">aws</span> amplifygen3 local migration create --description <span class="str">"add interview date"</span>
+<span class="cmt"># → alter table public.applications add column interview_date date;</span>
+git commit -am <span class="str">"add interview_date migration"</span> &amp;&amp; git push -u origin add-interview-date
+gh pr create   <span class="cmt"># or via GitHub</span></code></pre>
+<p>The PR gets a preview environment <strong>with its own database</strong>. The migration runs there first — you click around, break nothing, and the check goes green. Merge to <code>main</code>: production deploys, and the migration runs <strong>before</strong> the new version goes live. Database changes get the same preview → production discipline as code changes.</p>
+<h2 id="step-8-roll-back-a-broken-release">Step 8 — Roll back a broken release</h2>
+<p>Suppose the merged change breaks production. Open your app in the Amplify console → <strong>Deployments</strong>, and roll back to the previous deployment — <strong>one step, nothing rebuilds</strong> (rollback switches which immutable deployment serves the URL). Your agent can do it too: the same commands you type, an agent can run, with the console as the source of truth.</p>
+<h2 id="ops-notes-the-small-stuff-that-matters">Ops notes (the small stuff that matters)</h2>
+<ul><li><strong>Idle backend:</strong> on the Basic plan, Amplify pauses your backend after 7 days without traffic. Data stays; wake it with <code>aws amplifygen3 backend resume</code>.</li><li><strong>Usage:</strong> the Amplify console's usage page shows what of your monthly allowances you've consumed.</li><li><strong>Regions:</strong> available in 9 regions today — including <strong>ap-south-1 (Mumbai)</strong>, us-east-1/2, us-west-2, eu-west-1/2, eu-north-1, ap-southeast-2, ap-northeast-1.</li><li><strong>Integrations:</strong> connecting other AWS services (S3 for files, Bedrock for AI) is handled by Amplify for permissions — but those services bill at <strong>their own rates</strong>, outside the plan.</li></ul>
+<h2 id="what-does-this-cost">What does this cost?</h2>
+<table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td><strong>Basic plan</strong> (what this project uses)</td><td><strong>$0/month</strong> — up to 25 apps and 2 backends, monthly allowances</td></tr><tr><td>Growth plans</td><td>flat-rate from <strong>$20/month</strong>, no per-seat fees; opt-in overages stop at a price cap <em>you</em> set</td></tr><tr><td>This project, total</td><td><strong>$0</strong> on Basic</td></tr></tbody></table>
+<p>Two timely bonuses if you're a <strong>new AWS customer</strong>:</p>
+<ol><li><strong>Free Tier credits:</strong> the "deploy a full-stack web app with Amplify" activity (Console Home → Explore AWS widget) earns you <strong>$20 in credits</strong> — and there are seven activities total; any five earn $20 each, up to <strong>$100</strong>, on top of the $100 signup credit. This entire post <em>is</em> that activity, if you follow along.</li><li><strong>Hackathon:</strong> <em>Amplify Your Ideas</em> runs until <strong>January 15, 2027</strong> — a $100,000 prize pool for apps built on Amplify. Submissions need a live app, a GitHub repo, a demo video, and a 500+ word article... which, edited up, is exactly the post you're reading.</li></ol>
+<h2 id="takeaways">Takeaways</h2>
+<ul><li><strong>One command, whole stack.</strong> <code>aws amplifygen3 deploy</code> = build + host + database + migrations + URL. The infra work that used to be a weekend is a minute.</li><li><strong>Environments are the product.</strong> Preview/production with separate databases — and per-branch previews via GitHub — gives you schema-change discipline without writing a pipeline.</li><li><strong>SQL in your repo, RLS included.</strong> Security rules are reviewable code, not console clicks.</li><li><strong>Know when <em>not</em> to use it.</strong> Need custom VPCs, containers, or a Python service mesh? That's Terraform/ECS territory (see my companion posts). Amplify is for shipping <em>the app</em> — fast, on a plan you can predict.</li></ul>
+<p><em>Commands and plan details verified against the AWS Amplify Developer Guide and Builder Center guide (December 2026). Prices/regions as announced at re:Invent 2026.</em></p>
+    </div>
+  </article>
+
+  <aside class="sidebar-right">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list" id="toc"></ul>
+    <div class="related-title">Related Posts</div>
+    <a href="01-ecs-fargate-terraform-cicd.html" class="related-post"><div class="related-post-cat">devops</div><div class="related-post-title">From Dockerfile to Zero-Downtime on ECS Fargate</div></a><a href="02-event-driven-glue-cdk.html" class="related-post"><div class="related-post-cat">data</div><div class="related-post-title">Event-Driven Data Pipelines the Easy Way</div></a>
+  </aside>
+
+</div>
+<script>
+// Read progress
+window.addEventListener('scroll', () => {
+  const art = document.querySelector('article');
+  const rect = art.getBoundingClientRect();
+  const total = art.offsetHeight - window.innerHeight;
+  const scrolled = Math.max(0, -rect.top);
+  document.getElementById('rp').style.width = Math.min(100, (scrolled/total)*100) + '%';
+});
+// Auto TOC
+const hs = document.querySelectorAll('.prose h2, .prose h3');
+const toc = document.getElementById('toc');
+hs.forEach((h, i) => {
+  h.id = h.id || 'section-' + i;
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = '#' + h.id;
+  a.textContent = h.textContent;
+  if (h.tagName === 'H3') a.style.paddingLeft = '1.25rem';
+  li.appendChild(a);
+  toc.appendChild(li);
+});
+// Highlight active TOC item
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const a = toc.querySelector('a[href="#'+e.target.id+'"]');
+    if (a) a.classList.toggle('active', e.isIntersecting);
+  });
+}, {rootMargin:'-20% 0px -70% 0px'});
+hs.forEach(h => obs.observe(h));
+</script>
+</body>
+</html>

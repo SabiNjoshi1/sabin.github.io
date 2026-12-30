@@ -125,12 +125,14 @@
     </div>
 
     <div class="filter-bar" id="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="filterPosts('all',this)">All Posts <span class="filter-count">31</span></button>
+      <button class="filter-btn active" data-filter="all" onclick="filterPosts('all',this)">All Posts <span class="filter-count">34</span></button>
       <button class="filter-btn" data-filter="cloud" onclick="filterPosts('cloud',this)">Cloud <span class="filter-count">18</span></button>
       <button class="filter-btn" data-filter="kubernetes" onclick="filterPosts('kubernetes',this)">Kubernetes <span class="filter-count">1</span></button>
       <button class="filter-btn" data-filter="security" onclick="filterPosts('security',this)">Security <span class="filter-count">3</span></button>
-      <button class="filter-btn" data-filter="devops" onclick="filterPosts('devops',this)">DevOps <span class="filter-count">8</span></button>
+      <button class="filter-btn" data-filter="devops" onclick="filterPosts('devops',this)">DevOps <span class="filter-count">9</span></button>
       <button class="filter-btn" data-filter="serverless" onclick="filterPosts('serverless',this)">Serverless <span class="filter-count">1</span></button>
+      <button class="filter-btn" data-filter="data" onclick="filterPosts('data',this)">Data <span class="filter-count">1</span></button>
+      <button class="filter-btn" data-filter="aws" onclick="filterPosts('aws',this)">AWS <span class="filter-count">1</span></button>
     </div>
 
     <div class="blog-layout">
@@ -171,6 +173,63 @@
             <p class="post-excerpt">Migration labor runs from under $10K for ten simple servers to more than $10M for a thousand complex ones, while AWS's own migration tools cost almost nothing. Here's where the money actually goes, what drives the number, and which lines you can remove before anyone sends you a quote.</p>
             <div class="post-footer">
               <div class="post-tags"><span class="tag">#aws</span><span class="tag">#migration</span><span class="tag">#cost</span><span class="tag">#cloudmigration</span></div>
+              <span class="read-more">read more →</span>
+            </div>
+          </a>
+
+          <!-- Post · Dec 16, 2026 -->
+          <a class="post-card" data-category="aws" href="posts/03-amplify-gen3-fullstack.html">
+            <div class="post-meta">
+              <span class="post-category">aws</span>
+              <span class="dot-sep">·</span><span class="post-date">Dec 16, 2026</span>
+              <span class="dot-sep">·</span><span class="post-read-time">9 min read</span>
+            </div>
+            <div class="author-chip">
+              <div class="author-avatar">SJ</div>
+              <div><div class="author-name">Sabin Joshi</div><div class="author-role">DevOps Engineer</div></div>
+            </div>
+            <h2 class="post-title">The New AWS Amplify, Explained by Building One: A Full-Stack Project with Hosting, PostgreSQL, and Sign-In</h2>
+            <p class="post-excerpt">Amplify relaunched at re:Invent 2026: hosting + managed PostgreSQL + auth + Data API in one service, deployed with one command. We build a full-stack job tracker, test schema changes in PR previews, and roll back a broken release.</p>
+            <div class="post-footer">
+              <div class="post-tags"><span class="tag">#aws</span><span class="tag">#amplify</span><span class="tag">#nextjs</span><span class="tag">#serverless</span></div>
+              <span class="read-more">read more →</span>
+            </div>
+          </a>
+
+          <!-- Post · Sep 4, 2026 -->
+          <a class="post-card" data-category="data" href="posts/02-event-driven-glue-cdk.html">
+            <div class="post-meta">
+              <span class="post-category">data</span>
+              <span class="dot-sep">·</span><span class="post-date">Sep 4, 2026</span>
+              <span class="dot-sep">·</span><span class="post-read-time">8 min read</span>
+            </div>
+            <div class="author-chip">
+              <div class="author-avatar">SJ</div>
+              <div><div class="author-name">Sabin Joshi</div><div class="author-role">DevOps Engineer</div></div>
+            </div>
+            <h2 class="post-title">Event-Driven Data Pipelines the Easy Way: S3 + EventBridge + AWS Glue with CDK and Python</h2>
+            <p class="post-excerpt">No cron jobs, no idle clusters: build a reactive ingestion pipeline where an S3 upload triggers a Glue Spark job, lands clean Parquet in Athena, and emails you when it's done — all defined in ~100 lines of CDK Python.</p>
+            <div class="post-footer">
+              <div class="post-tags"><span class="tag">#aws</span><span class="tag">#python</span><span class="tag">#dataengineering</span><span class="tag">#cdk</span></div>
+              <span class="read-more">read more →</span>
+            </div>
+          </a>
+
+          <!-- Post · Aug 28, 2026 -->
+          <a class="post-card" data-category="devops" href="posts/01-ecs-fargate-terraform-cicd.html">
+            <div class="post-meta">
+              <span class="post-category">devops</span>
+              <span class="dot-sep">·</span><span class="post-date">Aug 28, 2026</span>
+              <span class="dot-sep">·</span><span class="post-read-time">11 min read</span>
+            </div>
+            <div class="author-chip">
+              <div class="author-avatar">SJ</div>
+              <div><div class="author-name">Sabin Joshi</div><div class="author-role">DevOps Engineer</div></div>
+            </div>
+            <h2 class="post-title">From Dockerfile to Zero-Downtime on ECS Fargate: A Complete DevOps Project with Terraform and GitHub Actions</h2>
+            <p class="post-excerpt">Containerize a Python API, provision ECS Fargate with Terraform, and ship it with an OIDC GitHub Actions pipeline — no long-lived keys, real zero-downtime deploys, and honest cost math.</p>
+            <div class="post-footer">
+              <div class="post-tags"><span class="tag">#aws</span><span class="tag">#terraform</span><span class="tag">#ecs</span><span class="tag">#devops</span></div>
               <span class="read-more">read more →</span>
             </div>
           </a>
